@@ -184,12 +184,11 @@ export default function ExpenseForm({ categories, onSave, onCancel }) {
 
           <div className="space-y-2">
             <Label htmlFor="notes">Notes (Optional)</Label>
-            <Textarea
+            <Input
               id="notes"
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
               placeholder="Any additional notes..."
-              rows={3}
             />
           </div>
 
