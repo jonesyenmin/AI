@@ -224,17 +224,14 @@ async function handleRoute(request, { params }) {
       const currentMonth = new Date().getMonth()
       const currentYear = new Date().getFullYear()
 
-      // Get current month expenses - handle string dates
-      const expenses = await db.collection('expenses')
-        .find({
-          $expr: {
-            $and: [
-              { $eq: [{ $month: { $dateFromString: { dateString: "$date" } } }, currentMonth + 1] },
-              { $eq: [{ $year: { $dateFromString: { dateString: "$date" } } }, currentYear] }
-            ]
-          }
-        })
-        .toArray()
+      // Get all expenses and filter in JavaScript
+      const allExpenses = await db.collection('expenses').find({}).toArray()
+      
+      // Filter expenses for current month
+      const expenses = allExpenses.filter(expense => {
+        const expenseDate = new Date(expense.date)
+        return expenseDate.getMonth() === currentMonth && expenseDate.getFullYear() === currentYear
+      })
 
       // Calculate category totals
       const categoryTotals = {}
