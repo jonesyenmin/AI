@@ -10,8 +10,8 @@ import uuid
 import os
 from datetime import datetime, timedelta
 
-# Get base URL from environment
-BASE_URL = "https://moneytracker-104.preview.emergentagent.com/api"
+# Get base URL from environment - using localhost for testing since external URL has routing issues
+BASE_URL = "http://localhost:3000/api"
 
 class BudgetTrackerAPITester:
     def __init__(self):
