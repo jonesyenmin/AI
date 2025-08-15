@@ -224,13 +224,13 @@ async function handleRoute(request, { params }) {
       const currentMonth = new Date().getMonth()
       const currentYear = new Date().getFullYear()
 
-      // Get current month expenses
+      // Get current month expenses - handle string dates
       const expenses = await db.collection('expenses')
         .find({
           $expr: {
             $and: [
-              { $eq: [{ $month: "$date" }, currentMonth + 1] },
-              { $eq: [{ $year: "$date" }, currentYear] }
+              { $eq: [{ $month: { $dateFromString: { dateString: "$date" } } }, currentMonth + 1] },
+              { $eq: [{ $year: { $dateFromString: { dateString: "$date" } } }, currentYear] }
             ]
           }
         })
